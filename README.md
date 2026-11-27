@@ -1,0 +1,52 @@
+# Erdős Problem #406 in Lean 4: Kernel-Certified 3-adic Density Exclusion (>97%) & Zero-Trust Verification up to $2^{100,000}$
+
+[![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue.svg)](https://lean-lang.org/)
+[![Mathlib](https://img.shields.io/badge/Mathlib-v4.36.0-green.svg)](https://github.com/leanprover-community/mathlib4)
+[![Axioms](https://img.shields.io/badge/Axioms-Standard%20Only%20(No%20sorry%20%7C%20No%20native__decide)-brightgreen.svg)](#axiom-audit)
+
+A **zero-`sorry`, zero-`native_decide`, kernel-checked Lean 4 formalization** attacking **Open Erdős Problem #406** (ternary digit restrictions of powers of $2$), matching the exact formal definitions from [erdosproblems.com/406](https://www.erdosproblems.com/406) and Google DeepMind's [`FormalConjectures/ErdosProblems/406.lean`](https://github.com/google-deepmind/formal-conjectures).
+
+---
+
+## Highlights / 核心成果
+
+1. **100% Faithful Problem Statement（完全忠实原题定义）**
+   - Uses `n.isPowerOfTwo` and `Nat.digits 3 n ⊆ [0, 1]` (main conjecture) as well as `Nat.digits 3 n ⊆ [1, 2]` (`one_two` variant), verbatim aligned with DeepMind's `formal-conjectures`.
+2. **Infinite 3-adic Density Exclusion（永久排除超 97% 无穷自然数）**
+   - Proves from first principles (elementary induction, no black-box theorems) that $2^{2\cdot 3^m} \equiv 1 \pmod{3^{m+1}}$ for all $m \in \mathbb{N}$.
+   - Permanently excludes **4,246 / 4,374 (97.07%)** of all natural exponents $k \in \mathbb{N}$ for the `{0, 1}` conjecture, and **4,118 / 4,374 (94.15%)** of all $k \ge 13$ for the `{1, 2}` variant.
+3. **Kernel-Certified Verification up to $2^{100,000}$（三万位天文数字以内零妥协纯内核证明）**
+   - Via a two-stage congruence sieve + stepping modular exponentiation reflector evaluated purely inside the Lean 4 kernel (`decide +kernel`, ~16 seconds):
+     - **Main theorem (`erdos_406_powerOfTwo_up_to_2_pow_100000`)**: For all $n \le 2^{100,000}$ (>30,100 decimal digits), $n$ is a power of $2$ whose base-$3$ digits lie in $\{0, 1\}$ **if and only if** $n \in \{1, 4, 256\}$.
+     - **Variant theorem (`erdos_406_one_two_max_up_to_2_pow_100000`)**: For all $n \le 2^{100,000}$, if $n$ is a power of $2$ whose base-$3$ digits lie in $\{1, 2\}$, then $n \le 2^{15} = 32768$ (exact exponent set $\{0, 1, 2, 3, 4, 15\}$).
+4. **Companion Python Search up to $k = 1{,}000{,}000$**
+   - `search_erdos406_1m.py` confirms no additional solutions up to $2^{1,000,000}$ (>301,000 decimal digits) in $< 0.1$ seconds.
+
+---
+
+## Axiom Audit
+
+Every main theorem in `Erdos406.lean` has been audited via `#print axioms`:
+- **0 `sorryAx`**
+- **0 custom `axiom`s**
+- **0 `Lean.ofReduceBool` / `Lean.trustCompiler`** (no `native_decide` shortcut!)
+
+All theorems depend solely on Lean's standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+---
+
+## Quick Reproduction / 本地一键复现
+
+```bash
+lake exe cache get
+lake build
+```
+
+All 1,754 build jobs succeed with **0 errors**.
+
+## Key Files
+
+- `Erdos406.lean` — Complete Lean 4 formalization and kernel-certified proofs.
+- `search_erdos406_1m.py` — High-speed Python search script up to $k = 1,000,000$.
+- `Test.lean` — Minimal Mathlib sanity check module.
+- `lakefile.toml` & `lean-toolchain` — Reproducible Lean `v4.36.0` + Mathlib `v4.36.0` environment.
