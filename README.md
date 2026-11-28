@@ -46,7 +46,8 @@ All 1,754 build jobs succeed with **0 errors**.
 
 ## Key Files
 
-- `Erdos406.lean` — Complete Lean 4 formalization and kernel-certified proofs.
+- `Erdos406.lean` — Complete Lean 4 formalization and kernel-certified proofs for Erdős Problem #406.
+- `Erdos1052.lean` — Pure theoretical Lean 4 proof of **`even_of_isUnitaryPerfect`** (every unitary perfect number is even, matching Google DeepMind `FormalConjectures/ErdosProblems/1052.lean`, 0 errors, 0 warnings, 0 `sorry`, standard axioms only).
 - `search_erdos406_1m.py` — High-speed Python search script up to $k = 1,000,000$.
 - `Test.lean` — Minimal Mathlib sanity check module.
 - `lakefile.toml` & `lean-toolchain` — Reproducible Lean `v4.36.0` + Mathlib `v4.36.0` environment.
