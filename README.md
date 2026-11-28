@@ -57,8 +57,9 @@ All 1,754 build jobs succeed with **0 errors**.
 - `Erdos470.lean` — Pure theoretical Lean 4 proof of **`abundancy_index`** (research-level theorem: if no odd weird numbers exist, then every weird number has abundancy index $\sigma(n)/n < 4$, matching DeepMind `FormalConjectures/ErdosProblems/470.lean`).
 - `Erdos44Greedy.lean` — Pure theoretical Lean 4 proof of **`greedy_sidon_construction`** (every $\{1,\dots,N\}$ contains a Sidon subset $A$ with $N \le |A|^3$, matching DeepMind `FormalConjectures/ErdosProblems/44.lean`).
 - `Erdos350.lean` — Pure theoretical Lean 4 proof of **`erdos_350`** (Ryavec's research-level theorem: any finite set of positive integers with distinct subset sums satisfies $\sum_{n \in A} 1/n < 2$, matching DeepMind `FormalConjectures/ErdosProblems/350.lean`, via tangent inequality at $a_i$ + Abel summation).
+- `Erdos44Lower.lean` — Pure theoretical Lean 4 proof of **`erdos_turan_sidon_lower_bound`** (Erdős–Turán 1941 parabolic construction + Bertrand's postulate: every $\{1,\dots,N\}$ contains a Sidon subset $A$ with $\sqrt{N}/3 \le |A|$).
 - `search_erdos406_1m.py` — High-speed Python search script up to $k = 1,000,000$.
 - `Test.lean` — Minimal Mathlib sanity check module.
 - `lakefile.toml` & `lean-toolchain` — Reproducible Lean `v4.36.0` + Mathlib `v4.36.0` environment.
 
-> All 11 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`, `Erdos36`, `Erdos30`, `Erdos329`, `Erdos470`, `Erdos44Greedy`, `Erdos350`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+> All 12 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`, `Erdos36`, `Erdos30`, `Erdos329`, `Erdos470`, `Erdos44Greedy`, `Erdos350`, `Erdos44Lower`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
