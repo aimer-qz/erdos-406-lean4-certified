@@ -51,8 +51,11 @@ All 1,754 build jobs succeed with **0 errors**.
 - `Erdos12.lean` — Pure theoretical Lean 4 proof of **`isGood_example`** (the squares of primes $p \equiv 3 \pmod 4$ form a good set, matching DeepMind `FormalConjectures/ErdosProblems/12.lean`, via Euclid's variant + first supplement to quadratic reciprocity).
 - `Erdos282.lean` — Pure theoretical Lean 4 proof of **`erdos_282_fibonacci`** (Fibonacci's 1202 theorem that the greedy Egyptian fraction algorithm terminates for all $x \in (0, 1)$, matching DeepMind `FormalConjectures/ErdosProblems/282.lean`, plus bounded decomposition `exists_egyptian_gt`).
 - `Erdos295.lean` — Pure theoretical Lean 4 proof of **`exists_k`** (for every $N \in \mathbb{N}$, there exist distinct denominators $N \le n_1 < \dots < n_k$ with $\sum 1/n_i = 1$, matching DeepMind `FormalConjectures/ErdosProblems/295.lean`, combining harmonic doubling truncation with `Erdos282.exists_egyptian_gt`).
+- `Erdos36.lean` — Pure theoretical Lean 4 proof of **`erdos_36_lower_1955`** (Erdős's 1955 minimum overlap lower bound $\liminf M(n)/n \ge 1/4$, matching DeepMind `FormalConjectures/ErdosProblems/36.lean`).
+- `Erdos30.lean` — Pure theoretical Lean 4 proof of **`erdos_30_lindstrom`** (Lindström's 1969 research-level upper bound $h(N) \le \sqrt{N} + N^{1/4} + 1$ for finite Sidon sets, matching DeepMind `FormalConjectures/ErdosProblems/30.lean`).
+- `Erdos329.lean` — Pure theoretical Lean 4 proof of **`erdos_329_turan_1941`** (Erdős–Turán's 1941 research-level theorem that every Sidon set has $\limsup |A \cap [1,N]|/\sqrt{N} \le 1$, matching DeepMind `FormalConjectures/ErdosProblems/329.lean`).
 - `search_erdos406_1m.py` — High-speed Python search script up to $k = 1,000,000$.
 - `Test.lean` — Minimal Mathlib sanity check module.
 - `lakefile.toml` & `lean-toolchain` — Reproducible Lean `v4.36.0` + Mathlib `v4.36.0` environment.
 
-> All 5 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+> All 8 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`, `Erdos36`, `Erdos30`, `Erdos329`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
