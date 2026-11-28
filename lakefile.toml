@@ -1,7 +1,7 @@
 name = "math_conjecture"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["MathConjecture", "Test", "Erdos406", "Erdos1052"]
+defaultTargets = ["MathConjecture", "Test", "Erdos406", "Erdos1052", "Erdos12", "Erdos282", "Erdos295"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -25,3 +25,12 @@ name = "Erdos406"
 
 [[lean_lib]]
 name = "Erdos1052"
+
+[[lean_lib]]
+name = "Erdos12"
+
+[[lean_lib]]
+name = "Erdos282"
+
+[[lean_lib]]
+name = "Erdos295"

@@ -47,7 +47,12 @@ All 1,754 build jobs succeed with **0 errors**.
 ## Key Files
 
 - `Erdos406.lean` — Complete Lean 4 formalization and kernel-certified proofs for Erdős Problem #406.
-- `Erdos1052.lean` — Pure theoretical Lean 4 proof of **`even_of_isUnitaryPerfect`** (every unitary perfect number is even, matching Google DeepMind `FormalConjectures/ErdosProblems/1052.lean`, 0 errors, 0 warnings, 0 `sorry`, standard axioms only).
+- `Erdos1052.lean` — Pure theoretical Lean 4 proof of **`even_of_isUnitaryPerfect`** (every unitary perfect number is even, matching DeepMind `FormalConjectures/ErdosProblems/1052.lean`).
+- `Erdos12.lean` — Pure theoretical Lean 4 proof of **`isGood_example`** (the squares of primes $p \equiv 3 \pmod 4$ form a good set, matching DeepMind `FormalConjectures/ErdosProblems/12.lean`, via Euclid's variant + first supplement to quadratic reciprocity).
+- `Erdos282.lean` — Pure theoretical Lean 4 proof of **`erdos_282_fibonacci`** (Fibonacci's 1202 theorem that the greedy Egyptian fraction algorithm terminates for all $x \in (0, 1)$, matching DeepMind `FormalConjectures/ErdosProblems/282.lean`, plus bounded decomposition `exists_egyptian_gt`).
+- `Erdos295.lean` — Pure theoretical Lean 4 proof of **`exists_k`** (for every $N \in \mathbb{N}$, there exist distinct denominators $N \le n_1 < \dots < n_k$ with $\sum 1/n_i = 1$, matching DeepMind `FormalConjectures/ErdosProblems/295.lean`, combining harmonic doubling truncation with `Erdos282.exists_egyptian_gt`).
 - `search_erdos406_1m.py` — High-speed Python search script up to $k = 1,000,000$.
 - `Test.lean` — Minimal Mathlib sanity check module.
 - `lakefile.toml` & `lean-toolchain` — Reproducible Lean `v4.36.0` + Mathlib `v4.36.0` environment.
+
+> All 5 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
