@@ -38,7 +38,7 @@ open Finset
 namespace Erdos1Moser
 
 /-- A finite set `A ⊆ {1, ..., N}` whose subset sums are all distinct. -/
-def IsSumDistinctSet (A : Finset ℕ) (N : ℕ) : Prop :=
+@[expose] def IsSumDistinctSet (A : Finset ℕ) (N : ℕ) : Prop :=
   A ⊆ Finset.Icc 1 N ∧ (A.powerset : Set (Finset ℕ)).InjOn (fun S => ∑ a ∈ S, a)
 
 /-! ## 第一部分：初等代数双重求和恒等式 -/

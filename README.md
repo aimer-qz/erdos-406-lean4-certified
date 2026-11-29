@@ -59,8 +59,9 @@ All 1,754 build jobs succeed with **0 errors**.
 - `Erdos350.lean` — Pure theoretical Lean 4 proof of **`erdos_350`** (Ryavec's research-level theorem: any finite set of positive integers with distinct subset sums satisfies $\sum_{n \in A} 1/n < 2$, matching DeepMind `FormalConjectures/ErdosProblems/350.lean`, via tangent inequality at $a_i$ + Abel summation).
 - `Erdos44Lower.lean` — Pure theoretical Lean 4 proof of **`erdos_turan_sidon_lower_bound`** (Erdős–Turán 1941 parabolic construction + Bertrand's postulate: every $\{1,\dots,N\}$ contains a Sidon subset $A$ with $\sqrt{N}/3 \le |A|$).
 - `Erdos1Moser.lean` — Pure theoretical Lean 4 proof of **`erdos_moser_1956`** (Erdős–Moser 1956 research-level variance bound $4^{|A|} - 1 \le 3 |A| N^2$ for sum-distinct sets, matching DeepMind `FormalConjectures/ErdosProblems/1.lean`).
+- `Erdos1LB.lean` — Verbatim DeepMind `1.lean` asymptotic corollary **`erdos_1_lb`** ($\exists o = o(1),\; (1/4 - o(|A|)) 2^{|A|}/\sqrt{|A|} \le N$).
 - `search_erdos406_1m.py` — High-speed Python search script up to $k = 1,000,000$.
 - `Test.lean` — Minimal Mathlib sanity check module.
 - `lakefile.toml` & `lean-toolchain` — Reproducible Lean `v4.36.0` + Mathlib `v4.36.0` environment.
 
-> All 13 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`, `Erdos36`, `Erdos30`, `Erdos329`, `Erdos470`, `Erdos44Greedy`, `Erdos350`, `Erdos44Lower`, `Erdos1Moser`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+> All 14 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`, `Erdos36`, `Erdos30`, `Erdos329`, `Erdos470`, `Erdos44Greedy`, `Erdos350`, `Erdos44Lower`, `Erdos1Moser`, `Erdos1LB`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
