@@ -39,7 +39,7 @@ open Finset
 namespace Erdos350Strong
 
 /-- 有限集 `A` 的所有子集之和互不相同。 -/
-def DistinctSubsetSums (A : Finset ℕ) : Prop :=
+@[expose] def DistinctSubsetSums (A : Finset ℕ) : Prop :=
   (A.powerset : Set (Finset ℕ)).InjOn (fun s => ∑ x ∈ s, x)
 
 /-- 广义切线不等式（零微积分，1 行加权 AM-GM）：

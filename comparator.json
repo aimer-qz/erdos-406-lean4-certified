@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarErdos.erdos_1_moser_1956",
+    "PalomarErdos.erdos_1_lb",
+    "PalomarErdos.erdos_30_lindstrom",
+    "PalomarErdos.erdos_329_turan_1941",
+    "PalomarErdos.erdos_329_lower_bound",
+    "PalomarErdos.erdos_350",
+    "PalomarErdos.erdos_350_strengthening",
+    "PalomarErdos.erdos_470_abundancy_index"
+  ],
+  "definition_names": [
+    "PalomarErdos.IsSumDistinctSet",
+    "PalomarErdos.DistinctSubsetSums",
+    "PalomarErdos.IsSidon",
+    "PalomarErdos.sidonMaxCard",
+    "PalomarErdos.sqrtPartialDensity",
+    "PalomarErdos.sidonUpperDensity",
+    "PalomarErdos.Abundant",
+    "PalomarErdos.Pseudoperfect",
+    "PalomarErdos.Weird",
+    "PalomarErdos.AbundancyIndex"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -32,19 +32,19 @@ open Finset
 namespace Erdos470
 
 /-- A number is abundant if the sum of its proper divisors strictly exceeds `n`. -/
-def Abundant (n : ℕ) : Prop :=
+@[expose] def Abundant (n : ℕ) : Prop :=
   n < ∑ d ∈ n.properDivisors, d
 
 /-- A number is pseudoperfect if some subset of its proper divisors sums to `n`. -/
-def Pseudoperfect (n : ℕ) : Prop :=
+@[expose] def Pseudoperfect (n : ℕ) : Prop :=
   0 < n ∧ ∃ s ⊆ n.properDivisors, ∑ d ∈ s, d = n
 
 /-- A weird number is abundant and not pseudoperfect. -/
-def Weird (n : ℕ) : Prop :=
+@[expose] def Weird (n : ℕ) : Prop :=
   Abundant n ∧ ¬ Pseudoperfect n
 
 /-- The abundancy index is the sum of the divisors of `n` divided by `n`. -/
-def AbundancyIndex (n : ℕ) : ℚ :=
+@[expose] def AbundancyIndex (n : ℕ) : ℚ :=
   (∑ d ∈ n.divisors, d : ℚ) / (n : ℚ)
 
 /-- 若 `m` 是半完全数且 `0 < c`，则 `c * m` 也是半完全数。 -/

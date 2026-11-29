@@ -46,7 +46,7 @@ namespace Erdos30
   ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A, a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)
 
 /-- `{1, ..., N}` 中最大 Sidon 子集的基数 `h(N)`。 -/
-noncomputable def h (N : ℕ) : ℕ :=
+@[expose] noncomputable def h (N : ℕ) : ℕ :=
   sSup {c : ℕ | ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧ IsSidon (A : Set ℕ) ∧ A.card = c}
 
 /-- 前 `n` 个正整数之和的 2 倍：`2 * ∑ i ∈ range n, (i + 1) = n * (n + 1)`。 -/

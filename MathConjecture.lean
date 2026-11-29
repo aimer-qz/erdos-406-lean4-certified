@@ -1,1 +1,3 @@
-import MathConjecture.Basic
+module
+
+public import MathConjecture.Basic

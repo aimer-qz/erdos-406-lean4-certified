@@ -37,7 +37,7 @@ open Finset
 namespace Erdos350
 
 /-- 有限集 `A` 的所有子集之和互不相同。 -/
-def DistinctSubsetSums (A : Finset ℕ) : Prop :=
+@[expose] def DistinctSubsetSums (A : Finset ℕ) : Prop :=
   (A.powerset : Set (Finset ℕ)).InjOn (fun s => ∑ x ∈ s, x)
 
 /-- 核心代数引理 1：在 `a` 处画切线的严格不等式。 -/

@@ -1,0 +1,186 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Combinatorial Number Theory Formalizations (#1, #30, #329, #350, #470)"
+  description: >-
+    Lean 4 formalizations of five classical research-level theorems from the
+    Erdős problem collection, aligned with Google DeepMind's formal-conjectures
+    benchmark: (1) Erdős #1 (Erdős–Moser 1956 variance lower bound and its
+    asymptotic form for sum-distinct sets), (2) Erdős #30 (Lindström 1969 upper
+    bound h(N) ≤ √N + N^(1/4) + 1 for finite Sidon sets), (3) Erdős #329
+    (Erdős–Turán 1941 upper bound ≤ 1 and Erdős's constructive lower bound ≥ 1/2
+    for the upper density of infinite Sidon sets), (4) Erdős #350 (Ryavec 1970
+    reciprocal sum bound < 2 and the Hanson–Steele–Stenger 1977 strengthening
+    for all s > 0), and (5) Erdős #470 (abundancy index bound < 4 for weird
+    numbers assuming no odd weird numbers exist).
+  authors:
+    - "aimer-qz"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "aimer-qz"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "11B83"
+    - "11A25"
+
+sources:
+  - title: "Problems and results in additive number theory (Erdős–Moser variance bound for sum-distinct sets, Erdős Problem #1)"
+    authors:
+      - "Paul Erdős"
+      - "Leo Moser"
+    type: "article"
+    location: "https://www.erdosproblems.com/1"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+  - title: "An inequality for B_2-sequences (Lindström upper bound for Sidon sets, Erdős Problem #30)"
+    authors:
+      - "Bernt Lindström"
+    type: "article"
+    location: "https://www.erdosproblems.com/30"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+  - title: "On a problem of Sidon in additive number theory, and on some related problems (Erdős–Turán upper bound and Erdős lower bound for infinite Sidon sets, Erdős Problem #329)"
+    authors:
+      - "Paul Erdős"
+      - "Pál Turán"
+    type: "article"
+    location: "https://www.erdosproblems.com/329"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+  - title: "On sets of integers with distinct subset sums (Ryavec 1970 and Hanson–Steele–Stenger 1977, Erdős Problem #350)"
+    authors:
+      - "Charles Ryavec"
+      - "Denis Hanson"
+      - "J. Michael Steele"
+      - "Frank Stenger"
+    type: "article"
+    location: "https://www.erdosproblems.com/350"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+  - title: "On weird and pseudoperfect numbers (Erdős Problem #470)"
+    authors:
+      - "Stan Benkoski"
+      - "Paul Erdős"
+    type: "article"
+    location: "https://www.erdosproblems.com/470"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+  - title: "Google DeepMind formal-conjectures benchmark (Erdős problem statements)"
+    contributors:
+      - name: "Google DeepMind formal-conjectures contributors"
+        role: "problem-proposer"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All eight headline theorems listed in Challenge.lean and comparator.json are
+    completely formalized and proved in Lean 4.36.0 with Mathlib v4.36.0, with
+    zero sorrys in the proof development and only the three standard Lean
+    axioms (propext, Quot.sound, Classical.choice). No native_decide or custom
+    axioms are used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+        - "GPT"
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted Lean 4 proof drafting combined with an automated local
+        Lean 4.36.0 compiler verification loop (lake build and axiom auditing)
+        and manual mathematical review of proof strategies and definitions.
+      cost:
+        wall_time: "Approximately 3 days across all five problems"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Iterative proof decomposition into elementary algebraic and
+        combinatorial lemmas, avoiding heavy analytic machinery where
+        elementary arguments suffice (e.g., weighted AM-GM tangent inequality
+        with Abel summation for #350, and explicit block-shift spacing
+        M_n = 2*P_n^2 + U_{n-1} for #329).
+  spend_usd: "subscription-based"
+  notes: >-
+    Human-directed mathematical strategy and statement alignment combined with
+    AI-assisted Lean 4 tactic generation and strict kernel verification.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "aimer-qz"
+  notes: >-
+    Every definition and theorem statement in Challenge.lean was audited against
+    the corresponding problem statements in google-deepmind/formal-conjectures
+    and verified to compile cleanly with only standard Lean axioms.
+
+alignment:
+  namespace: "PalomarErdos"
+  statements:
+    - source: "Erdős Problem #1 (Erdős–Moser 1956 exact variance bound)"
+      lean: "PalomarErdos.erdos_1_moser_1956"
+      module: "Solution"
+      status: "proved"
+      note: "Proves 4^|A| - 1 ≤ 3 * |A| * N^2 for every sum-distinct subset A of {1, ..., N}."
+    - source: "Erdős Problem #1 (asymptotic lower bound)"
+      lean: "PalomarErdos.erdos_1_lb"
+      module: "Solution"
+      status: "proved"
+      note: "Matches the asymptotic lower bound statement in formal-conjectures/ErdosProblems/1.lean."
+    - source: "Erdős Problem #30 (Lindström 1969 upper bound)"
+      lean: "PalomarErdos.erdos_30_lindstrom"
+      module: "Solution"
+      status: "proved"
+      note: "Proves h(N) ≤ √N + N^(1/4) + 1 for all natural numbers N."
+    - source: "Erdős Problem #329 (Erdős–Turán 1941 upper bound)"
+      lean: "PalomarErdos.erdos_329_turan_1941"
+      module: "Solution"
+      status: "proved"
+      note: "Proves sidonUpperDensity A ≤ 1 for every Sidon set A ⊆ ℕ."
+    - source: "Erdős Problem #329 (Erdős lower bound)"
+      lean: "PalomarErdos.erdos_329_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Constructs an infinite Sidon set A ⊆ ℕ with sidonUpperDensity A ≥ 1/2."
+    - source: "Erdős Problem #350 (Ryavec 1970 theorem)"
+      lean: "PalomarErdos.erdos_350"
+      module: "Solution"
+      status: "proved"
+      note: "Proves ∑ n ∈ A, 1 / n < 2 for every finite set of positive integers with distinct subset sums."
+    - source: "Erdős Problem #350 (Hanson–Steele–Stenger 1977 strengthening)"
+      lean: "PalomarErdos.erdos_350_strengthening"
+      module: "Solution"
+      status: "proved"
+      note: "Proves ∑ n ∈ A, (1 / n)^s < 1 / (1 - 2^(-s)) for every s > 0."
+    - source: "Erdős Problem #470 (abundancy index bound)"
+      lean: "PalomarErdos.erdos_470_abundancy_index"
+      module: "Solution"
+      status: "proved"
+      note: "Proves that if no odd weird number exists, then every weird number has abundancy index < 4."
+
+acknowledgements: >-
+  Built with Lean 4 and Mathlib4. Problem statements inspired by Thomas Bloom's
+  Erdős Problems website and Google DeepMind's formal-conjectures repository.
