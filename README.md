@@ -61,8 +61,9 @@ All 1,754 build jobs succeed with **0 errors**.
 - `Erdos1Moser.lean` — Pure theoretical Lean 4 proof of **`erdos_moser_1956`** (Erdős–Moser 1956 research-level variance bound $4^{|A|} - 1 \le 3 |A| N^2$ for sum-distinct sets, matching DeepMind `FormalConjectures/ErdosProblems/1.lean`).
 - `Erdos1LB.lean` — Verbatim DeepMind `1.lean` asymptotic corollary **`erdos_1_lb`** ($\exists o = o(1),\; (1/4 - o(|A|)) 2^{|A|}/\sqrt{|A|} \le N$).
 - `Erdos350Strong.lean` — Pure theoretical Lean 4 proof of **`erdos_350_strengthening`** (Hanson–Steele–Stenger 1977 research-level theorem: for all $s > 0$, $\sum_{n \in A} 1/n^s < 1/(1 - 2^{-s})$, matching DeepMind `FormalConjectures/ErdosProblems/350.lean`, via weighted AM-GM tangent + Abel summation).
+- `Erdos329Lower.lean` — Pure theoretical Lean 4 proof of **`erdos_329_lower_bound`** (Erdős's classic research-level lower bound: $\exists A \subseteq \mathbb{N}$ infinite Sidon set with $\limsup |A \cap [1,N]|/\sqrt{N} \ge 1/2$, matching DeepMind `FormalConjectures/ErdosProblems/329.lean`, via shifted parabolic blocks $M_n = 2P_n^2 + U_{n-1}$).
 - `search_erdos406_1m.py` — High-speed Python search script up to $k = 1,000,000$.
 - `Test.lean` — Minimal Mathlib sanity check module.
 - `lakefile.toml` & `lean-toolchain` — Reproducible Lean `v4.36.0` + Mathlib `v4.36.0` environment.
 
-> All 15 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`, `Erdos36`, `Erdos30`, `Erdos329`, `Erdos470`, `Erdos44Greedy`, `Erdos350`, `Erdos44Lower`, `Erdos1Moser`, `Erdos1LB`, `Erdos350Strong`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+> All 16 Lean 4 modules (`Erdos406`, `Erdos1052`, `Erdos12`, `Erdos282`, `Erdos295`, `Erdos36`, `Erdos30`, `Erdos329`, `Erdos470`, `Erdos44Greedy`, `Erdos350`, `Erdos44Lower`, `Erdos1Moser`, `Erdos1LB`, `Erdos350Strong`, `Erdos329Lower`) build with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`**, and `#print axioms` confirms standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).

@@ -39,11 +39,11 @@ open Filter
 namespace Erdos329
 
 /-- The partial density of a Sidon set `A` up to `N`, normalized by dividing by `√N`. -/
-noncomputable def sqrtPartialDensity (A : Set ℕ) (N : ℕ) : ℝ :=
+@[expose] noncomputable def sqrtPartialDensity (A : Set ℕ) (N : ℕ) : ℝ :=
   ((A ∩ Set.Icc 1 N).ncard : ℝ) / (N : ℝ).sqrt
 
 /-- The upper density of a Sidon set `A`, normalized by `√N`. -/
-noncomputable def sidonUpperDensity (A : Set ℕ) : ℝ :=
+@[expose] noncomputable def sidonUpperDensity (A : Set ℕ) : ℝ :=
   limsup (fun N => sqrtPartialDensity A N) atTop
 
 /-- Erdős and Turán (1941): 任意 Sidon 集的归一化上密度不超过 `1`。 -/

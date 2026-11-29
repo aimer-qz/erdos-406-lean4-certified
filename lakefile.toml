@@ -1,7 +1,7 @@
 name = "math_conjecture"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["MathConjecture", "Test", "Erdos406", "Erdos1052", "Erdos12", "Erdos282", "Erdos295", "Erdos36", "Erdos30", "Erdos329", "Erdos470", "Erdos44Greedy", "Erdos350", "Erdos44Lower", "Erdos1Moser", "Erdos1LB", "Erdos350Strong"]
+defaultTargets = ["MathConjecture", "Test", "Erdos406", "Erdos1052", "Erdos12", "Erdos282", "Erdos295", "Erdos36", "Erdos30", "Erdos329", "Erdos470", "Erdos44Greedy", "Erdos350", "Erdos44Lower", "Erdos1Moser", "Erdos1LB", "Erdos350Strong", "Erdos329Lower"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -64,6 +64,9 @@ name = "Erdos1LB"
 
 [[lean_lib]]
 name = "Erdos350Strong"
+
+[[lean_lib]]
+name = "Erdos329Lower"
 
 [[lean_lib]]
 name = "ClipCheck"
