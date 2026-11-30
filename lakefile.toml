@@ -69,6 +69,9 @@ name = "Erdos350Strong"
 name = "Erdos329Lower"
 
 [[lean_lib]]
+name = "Erdos340"
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 
